@@ -1,0 +1,19 @@
+# /etc/netplan/01-k8s.yaml on k8s-master1
+# After copying: chmod 600 /etc/netplan/01-k8s.yaml && netplan generate && netplan apply
+network:
+  version: 2
+  renderer: networkd
+  ethernets:
+    enp0s3:            # NAT Network, internet
+      dhcp4: false
+      dhcp6: false
+      addresses: [10.10.10.20/24]
+      routes:
+        - to: default
+          via: 10.10.10.1
+      nameservers:
+        addresses: [10.10.10.1, 1.1.1.1]
+    enp0s8:            # Host-only, SSH + Kubernetes
+      dhcp4: false
+      dhcp6: false
+      addresses: [192.168.122.20/24]

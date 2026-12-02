@@ -1,0 +1,8 @@
+# Never commit cluster credentials
+admin.conf
+*.kubeconfig
+kubeconfig
+*.key
+*.pem
+join-command*.txt
+.vscode/

@@ -1,0 +1,28 @@
+# Traefik Ingress controller, Helm values.
+# Install / upgrade: see install.sh (chart version is pinned there).
+
+ingressClass:
+  enabled: true
+  name: traefik
+  isDefaultClass: false      # Ingress manifests name it explicitly: ingressClassName: traefik
+
+providers:
+  kubernetesIngress:
+    enabled: true            # serve standard networking.k8s.io/v1 Ingress objects
+
+service:
+  spec:
+    type: LoadBalancer       # chart 42.x: the type lives under service.spec
+  annotations:
+    # Pin the address from the MetalLB pool so the URL never changes.
+    metallb.io/loadBalancerIPs: 192.168.122.100
+
+ports:
+  web:
+    exposedPort: 80
+  websecure:
+    exposedPort: 443
+
+resources:
+  requests: { cpu: 50m, memory: 64Mi }
+  limits:   { cpu: 500m, memory: 256Mi }

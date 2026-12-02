@@ -1,0 +1,12 @@
+# Install: kubectl apply -k /root/metrics-server
+# 01-... is the untouched official release file (v0.9.1).
+# The patch adds --kubelet-insecure-tls: this kubeadm lab has no signed kubelet
+# serving certs (serverTLSBootstrap not set), so metrics-server cannot verify them.
+resources:
+  - 01-metrics-server-v0.9.1.yaml
+patches:
+  - target: { kind: Deployment, name: metrics-server, namespace: kube-system }
+    patch: |-
+      - op: add
+        path: /spec/template/spec/containers/0/args/-
+        value: --kubelet-insecure-tls

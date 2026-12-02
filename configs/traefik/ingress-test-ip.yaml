@@ -1,0 +1,51 @@
+# Traefik test by IP: nginx Deployment + ClusterIP Service + Ingress with no host.
+# Open http://192.168.122.100 directly, no hosts file needed.
+# Only use it on a cluster where no other Ingress already serves "/" without a host.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ingress-test-ip
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: ingress-test-ip
+  template:
+    metadata:
+      labels:
+        app: ingress-test-ip
+    spec:
+      containers:
+        - name: nginx
+          image: nginx
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: ingress-test-ip
+spec:
+  type: ClusterIP            # internal only, Traefik is the way in
+  selector:
+    app: ingress-test-ip
+  ports:
+    - port: 80
+      targetPort: 80
+---
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: ingress-test-ip
+spec:
+  ingressClassName: traefik
+  rules:
+    - http:                  # no host: matches any request to the IP
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: ingress-test-ip
+                port:
+                  number: 80

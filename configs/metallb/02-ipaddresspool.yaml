@@ -1,0 +1,10 @@
+# Addresses MetalLB may hand out to Services of type LoadBalancer.
+# 192.168.122.100-110 (11 IPs) on the host-only network. Keep this range out of any DHCP pool.
+apiVersion: metallb.io/v1beta1
+kind: IPAddressPool
+metadata:
+  name: lab-pool
+  namespace: metallb-system
+spec:
+  addresses:
+    - 192.168.122.100-192.168.122.110

@@ -1,0 +1,3 @@
+# These files run on Linux nodes: always keep Linux (LF) line endings,
+# even when the repo is checked out on Windows.
+* text=auto eol=lf
